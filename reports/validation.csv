@@ -1,0 +1,13 @@
+scenario,model,cv_rmse,fold_sd
+profile,ridge,16.080031,0.146776
+profile,boosting,16.135089,0.152186
+profile,forest,16.228497,0.154428
+profile,mean,16.937415,0.181683
+ratings,boosting,9.748089,0.130077
+ratings,forest,9.751269,0.130027
+ratings,ridge,10.654218,0.135081
+ratings,mean,16.937415,0.181683
+combined,boosting,7.772016,0.123935
+combined,forest,7.927305,0.138084
+combined,ridge,9.265236,0.107545
+combined,mean,16.937415,0.181683

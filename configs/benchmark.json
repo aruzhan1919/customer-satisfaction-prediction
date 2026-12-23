@@ -1,0 +1,7 @@
+{
+  "seed": 42,
+  "test_fraction": 0.2,
+  "folds": 5,
+  "bootstrap_samples": 2000,
+  "permutation_repeats": 10
+}
