@@ -1,56 +1,15 @@
-**Customer Satisfaction Prediction**
+# Customer satisfaction regression
 
-This project explores probabilistic modeling of customer satisfaction using machine learning. The goal is to predict satisfaction scores based on customer features such as income, product quality, service quality, age, and purchase frequency.
+How well can five customer and product attributes predict `SatisfactionScore`?
 
-**Project Overview**
+## Data and approach
 
-The notebook includes:
+[ML_Project.ipynb](ML_Project.ipynb) uses `satisfaction.csv`. It removes duplicate rows and customer IDs, then models service quality, product quality, income, age and purchase frequency. It reserves 25% for testing and a quarter of the remainder for validation. Five-fold grid search compares the classical regressors. A dense network uses the same split seed.
 
-Exploratory Data Analysis (EDA): To understand data distributions and detect patterns.
+## Results
 
-Correlation Analysis: To assess which features most influence satisfaction.
+The saved test R² values are **0.76** for the selected random forest and **0.78** for the neural network on the modeled target. The notebook conditionally log-transforms the target. The small difference comes from one split. See the prediction plots, learning curves and [project report](ML_Project_Report.pdf).
 
-Feature Selection: Based on correlation and feature importance.
+## Run in Google Colab
 
-Modeling: Four regression models are evaluated:
-
-K-Nearest Neighbors Regressor
-
-Random Forest Regressor
-
-Lasso Regression
-
-Neural Network (MLP)
-
-Each model is optimized using GridSearchCV and evaluated using Mean Squared Error (MSE) and R² score.
-
-**Results**
-
-Random Forest Regressor yielded the best performance with an R² score of approximately 0.76.
-
-The most impactful features were ServiceQuality, ProductQuality, and Income.
-
-**Technologies Used**
-
-Python, NumPy, Pandas, Matplotlib, Seaborn
-
-Scikit-learn (for classical ML)
-
-TensorFlow/Keras (for neural network)
-
-Jupyter Notebook
-
-**File Structure**
-
-ML_Project.ipynb – Main notebook containing code and results
-
-real_estate_data.csv – Sample dataset (if applicable)
-
-README.md – Project overview and setup instructions
-
-How to Run
-Clone this repository
-
-Install dependencies listed in the notebook
-
-Run ML_Project.ipynb in Jupyter or Google Colab
+Open `ML_Project.ipynb` in Google Colab with a Python runtime. Run the import cell, then choose **only** `satisfaction.csv` when the upload prompt appears. Run the remaining cells in order. The upload cell requires Colab. If needed, install the listed packages with `%pip install -r requirements.txt` after uploading that file separately to the runtime.
