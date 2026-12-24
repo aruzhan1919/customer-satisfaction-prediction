@@ -4,6 +4,8 @@
 
 Change profile features and quality ratings to compare predictions from the exported Ridge and gradient boosting models.
 
+[![The same customer scores 83.3 from profile features and 65.3 when product and service ratings are included](docs/demo.jpg)](https://aruzhan1919.github.io/aruzhan1919/#satisfaction)
+
 How much can we infer about satisfaction before customers rate the product and service?
 
 On 7,689 held-out customers, age, income and purchase frequency alone gave a **13.03-point mean absolute error**. Adding the two quality ratings reduced it to **5.52 points**. The combined model is most useful when those ratings are already available. Using its score to describe an earlier prediction would overstate accuracy.
@@ -30,6 +32,26 @@ Adding the profile to a ratings-only model reduced MAE by **1.47 points** (95% p
 - **Low scores.** Among 754 customers scoring below 60, the combined model overestimated satisfaction for 600. Its average signed error was +7.59 points and MAE was 9.57. Only 58.5% of predictions were within ten points. The [score bands](reports/by_score.csv) use actual outcomes for retrospective analysis.
 - **Ceiling effect.** Exactly 14,052 of 38,444 scores equal 100. In this group the combined model had a test MAE of 2.70, so the overall average obscures larger errors at the low end. The benchmark evaluates raw predictions, including values above 100.
 - **Feature availability.** Shuffling service or product quality separately increased MAE by roughly 6.5 points each. [Permutation importance](reports/importance.csv) measures model reliance. The data cannot establish whether changing a rating would cause satisfaction to rise.
+
+## Architecture
+
+The [benchmark](src/train.py) compares three feature sets on the same customer split. Five-fold validation selects the model with the lowest mean RMSE for each set.
+
+```mermaid
+flowchart TD
+    A["38,444 customers"] --> B["30,755 training customers"]
+    A --> C["7,689 held-out customers"]
+    B --> D["Profile only · Ridge"]
+    B --> E["Ratings only · Gradient boosting"]
+    B --> F["Profile and ratings · Gradient boosting"]
+    D --> G["Compare with the training mean"]
+    E --> G
+    F --> G
+    C --> G
+    G --> H["Overall errors and score bands"]
+```
+
+The browser compares the profile-only and combined models. The [CSV predictor](src/predict.py) supports all three feature sets.
 
 ## Evaluation design
 
