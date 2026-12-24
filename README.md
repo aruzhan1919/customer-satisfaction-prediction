@@ -1,5 +1,9 @@
 # Customer satisfaction prediction
 
+**[Try the interactive demo ↗](https://aruzhan1919.github.io/aruzhan1919/#satisfaction)**
+
+Change profile features and quality ratings to compare predictions from the exported Ridge and gradient boosting models.
+
 How much can we infer about satisfaction before customers rate the product and service?
 
 On 7,689 held-out customers, age, income and purchase frequency alone gave a **13.03-point mean absolute error**. Adding the two quality ratings reduced it to **5.52 points**. The combined model is most useful when those ratings are already available. Using its score to describe an earlier prediction would overstate accuracy.
